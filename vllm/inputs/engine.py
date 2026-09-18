@@ -43,6 +43,11 @@ class TokensInput(_InputOptions):
     """Char-level (start, end) offsets per token, propagated from the
     renderer's TokensPrompt when offsets were computed."""
 
+    generation_prefix_len: NotRequired[int]
+    """Number of trailing tokens in ``prompt_token_ids`` that form a forced
+    generation prefix (e.g. a channel-open stub appended by the chat
+    template). These tokens are needed by the model but should not be
+    counted toward ``usage.prompt_tokens`` in the API response."""
 
 def tokens_input(
     prompt_token_ids: list[int],
